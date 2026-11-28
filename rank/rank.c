@@ -81,10 +81,12 @@ int	*get_rank(t_stack *stack)
 
 int	get_chunk_size(int len)
 {
-	double	root;
+	int	i;
 
 	if (len <= 0)
 		return (0);
-	root = sqrt(len);
-	return ((int)root);
+	i = 1;
+	while (i * i <= len)
+		i++;
+	return (i - 1);
 }
