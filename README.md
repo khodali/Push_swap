@@ -235,7 +235,6 @@ They were used for:
 - Discussing algorithm design choices, particularly Chunk Sort and Radix Sort.
 - Reviewing code logic and identifying potential bugs.
 - Understanding memory management and debugging techniques.
-- Improving project documentation and organizing the README.
 
 AI assistance was used as a supporting tool for learning, reviewing, and problem-solving. The project authors were responsible for implementation, testing, and final technical decisions.
 
