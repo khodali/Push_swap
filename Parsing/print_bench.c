@@ -6,27 +6,11 @@
 /*   By: mhatamle <mhatamle@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:17:00 by kalhouda          #+#    #+#             */
-/*   Updated: 2026/11/29 08:57:48 by mhatamle         ###   ########.fr       */
+/*   Updated: 2026/11/29 11:03:30 by mhatamle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
-
-void	print_disorder(float disorder)
-{
-	int	n;
-	int	decimal;
-
-	n = (int)(disorder * 100);
-	decimal = (int)(disorder * 10000) % 100;
-	printf_str("[bench] disorder: ");
-	printf_number(n);
-	printf_char('.');
-	if (decimal < 10)
-		printf_char('0');
-	printf_number(decimal);
-	printf_str("%\n");
-}
+#include "push_swap.h"
 
 static void	print_basic_ops(t_operations *stats)
 {

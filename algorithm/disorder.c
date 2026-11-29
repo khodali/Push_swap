@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kalhouda <kalhouda@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: mhatamle <mhatamle@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 14:37:16 by kalhouda          #+#    #+#             */
-/*   Updated: 2026/10/25 17:03:53 by kalhouda         ###   ########.fr       */
+/*   Updated: 2026/11/29 10:21:00 by mhatamle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int	*stack_to_array(t_stack *stack, long size)
 	return (arr);
 }
 
-static long	stack_size(t_stack *stack)
+static long	get_stack_size(t_stack *stack)
 {
 	long	size;
 
@@ -62,7 +62,7 @@ float	disorder(t_stack *stack)
 	long	total;
 	long	size;
 
-	size = stack_size(stack);
+	size = get_stack_size(stack);
 	if (size < 2)
 		return (0.0f);
 	arr = stack_to_array(stack, size);

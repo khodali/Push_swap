@@ -6,23 +6,17 @@
 /*   By: mhatamle <mhatamle@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:26:01 by mhatamle          #+#    #+#             */
-/*   Updated: 2026/11/29 08:54:17 by mhatamle         ###   ########.fr       */
+/*   Updated: 2026/11/29 13:36:18 by mhatamle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
-void	adaptive_sort(t_stack_list *a, t_stack_list *b, t_operations *stats)
+t_algorithm	get_adaptive_strategy(float disorder_value)
 {
-	float	disorder_value;
-
-	disorder_value = disorder(a->head);
-	if (disorder_value < 0.0f)
-		return ;
 	if (disorder_value < 0.2f)
-		simple_sort(a, b, stats);
-	else if (disorder_value < 0.5f)
-		sort_chunks(a, b, stats);
-	else
-		radix_sort(a, b, stats);
+		return (SIMPLE);
+	if (disorder_value < 0.5f)
+		return (MEDIUM);
+	return (COMPLEX);
 }

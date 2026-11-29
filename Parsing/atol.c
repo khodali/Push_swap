@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   atol.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kalhouda <kalhouda@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: mhatamle <mhatamle@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 15:36:25 by kalhouda          #+#    #+#             */
-/*   Updated: 2026/11/27 22:45:20 by kalhouda         ###   ########.fr       */
+/*   Updated: 2026/11/29 11:37:23 by mhatamle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 int	check_overflow(long number, int digit, long limit)
 {

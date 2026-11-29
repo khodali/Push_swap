@@ -1,36 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bench.c                                            :+:      :+:    :+:   */
+/*   helper_main_for_norminatte.c                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhatamle <mhatamle@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/22 15:21:22 by mhatamle          #+#    #+#             */
-/*   Updated: 2026/11/29 08:51:30 by mhatamle         ###   ########.fr       */
+/*   Created: 2026/11/29 13:17:29 by mhatamle          #+#    #+#             */
+/*   Updated: 2026/11/29 13:56:54 by mhatamle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
-int	init_bench(t_bench *bench, t_stack_list *original)
+int	handle_error(t_stack_list *a, t_stack_list *b)
 {
-	int	success;
-
-	*bench = (t_bench){0};
-	bench->simple_a = clone_stack(original, &success);
-	if (!success)
-		return (0);
-	bench->medium_a = clone_stack(original, &success);
-	if (!success)
-	{
-		free_bench(bench);
-		return (0);
-	}
-	bench->complex_a = clone_stack(original, &success);
-	if (!success)
-	{
-		free_bench(bench);
-		return (0);
-	}
+	free_stack(a);
+	free_stack(b);
 	return (1);
 }

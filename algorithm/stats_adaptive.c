@@ -6,25 +6,33 @@
 /*   By: mhatamle <mhatamle@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 09:13:06 by mhatamle          #+#    #+#             */
-/*   Updated: 2026/11/26 09:14:57 by mhatamle         ###   ########.fr       */
+/*   Updated: 2026/11/29 13:58:43 by mhatamle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_operations	*get_adaptive_stats(t_bench *bench, float disorder_value,
-		const char **strategy)
+static const char	*get_adaptive_name(t_algorithm strategy)
 {
-	if (disorder_value < 0.2f)
-	{
-		*strategy = "Adaptive / O(n²)";
-		return (&bench->simple_stats);
-	}
-	if (disorder_value < 0.5f)
-	{
-		*strategy = "Adaptive / O(n√n)";
-		return (&bench->medium_stats);
-	}
-	*strategy = "Adaptive / O(n log n)";
-	return (&bench->complex_stats);
+	if (strategy == SIMPLE)
+		return ("Adaptive / O(n²)");
+	if (strategy == MEDIUM)
+		return ("Adaptive / O(n√n)");
+	return ("Adaptive / O(n log n)");
+}
+
+static const char	*get_manual_name(t_algorithm strategy)
+{
+	if (strategy == SIMPLE)
+		return ("Simple / O(n²)");
+	if (strategy == MEDIUM)
+		return ("Medium / O(n√n)");
+	return ("Complex / O(n log n)");
+}
+
+const char	*get_strategy_name(t_algorithm strategy, int adaptive)
+{
+	if (adaptive)
+		return (get_adaptive_name(strategy));
+	return (get_manual_name(strategy));
 }

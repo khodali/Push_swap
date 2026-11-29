@@ -6,7 +6,7 @@
 /*   By: mhatamle <mhatamle@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 10:40:45 by mhatamle          #+#    #+#             */
-/*   Updated: 2026/11/29 08:51:27 by mhatamle         ###   ########.fr       */
+/*   Updated: 2026/11/29 13:36:02 by mhatamle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,15 +74,9 @@ typedef struct s_operations
 
 typedef struct s_bench
 {
-	t_stack_list	simple_a;
-	t_stack_list	simple_b;
-	t_stack_list	medium_a;
-	t_stack_list	medium_b;
-	t_stack_list	complex_a;
-	t_stack_list	complex_b;
-	t_operations	simple_stats;
-	t_operations	medium_stats;
-	t_operations	complex_stats;
+	float			disorder_value;
+	int				adaptive;
+	int				enabled;
 }					t_bench;
 
 void				push(t_stack_list *src, t_stack_list *dst);
@@ -104,8 +98,7 @@ void				rra(t_stack_list *a, t_operations *stats);
 void				rrb(t_stack_list *b, t_operations *stats);
 void				rrr(t_stack_list *a, t_stack_list *b, t_operations *stats);
 
-void				adaptive_sort(t_stack_list *a, t_stack_list *b,
-						t_operations *stats);
+t_algorithm			get_adaptive_strategy(float disorder_value);
 int					*stack_to_array(t_stack *stack, long size);
 float				disorder(t_stack *stack);
 long				count_inversions(int *arr, int *tmp, long left, long right);
@@ -155,22 +148,14 @@ int					find_max_position(t_stack *b);
 t_stack				*find_min(t_stack *stack);
 
 int					find_position(t_stack *stack, t_stack *target);
-int					stack_size(t_stack *stack);
 void				rotate_min_to_top(t_stack_list *a, t_operations *stats);
 void				simple_sort(t_stack_list *a, t_stack_list *b,
 						t_operations *stats);
-
-t_stack_list		clone_stack(t_stack_list *original, int *success);
-int					init_bench(t_bench *bench, t_stack_list *original);
-
-void				free_bench(t_bench *bench);
 
 void				print_bench(float disorder_value, const char *strategy,
 						t_operations *stats);
 int					parse_arguments(int argc, char **argv, int start,
 						t_stack_list *a);
-t_operations		*get_adaptive_stats(t_bench *bench, float disorder_value,
-						const char **strategy);
 
 void				printf_char(char c);
 void				printf_str(const char *str);
@@ -179,5 +164,23 @@ int					initialize_ranks(t_stack_list *a);
 
 void				execute_strategy(t_algorithm strategy, t_stack_list *a,
 						t_stack_list *b, t_operations *stats);
+
+void				initialize_program(t_stack_list *a, t_stack_list *b,
+						t_operations *stats);
+
+int					initialize_input_and_return_bench(int argc, char **argv,
+						t_stack_list *a, t_algorithm *strategy);
+t_algorithm			check_flags(int argc, char **argv, int *start, int *bench);
+t_stack_list		clone_stack(t_stack_list *original, int *success);
+
+void				print_disorder(float disorder);
+
+void				print_bench(float disorder_value, const char *strategy,
+						t_operations *stats);
+const char			*get_strategy_name(t_algorithm strategy, int adaptive);
+
+int					init_program(t_stack_list *a, t_stack_list *b,
+						t_algorithm *strategy, t_bench *data);
+int					handle_error(t_stack_list *a, t_stack_list *b);
 
 #endif
