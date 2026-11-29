@@ -3,19 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   print_bench.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kalhouda <kalhouda@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: mhatamle <mhatamle@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:17:00 by kalhouda          #+#    #+#             */
-/*   Updated: 2026/11/28 18:22:42 by kalhouda         ###   ########.fr       */
+/*   Updated: 2026/11/29 08:57:48 by mhatamle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void print_disorder(float disorder)
+void	print_disorder(float disorder)
 {
-	int n;
-	int decimal;
+	int	n;
+	int	decimal;
 
 	n = (int)(disorder * 100);
 	decimal = (int)(disorder * 10000) % 100;
@@ -28,7 +28,7 @@ void print_disorder(float disorder)
 	printf_str("%\n");
 }
 
-static void print_basic_ops(t_operations *stats)
+static void	print_basic_ops(t_operations *stats)
 {
 	printf_str("[bench] sa: ");
 	printf_number(stats->sa);
@@ -43,7 +43,7 @@ static void print_basic_ops(t_operations *stats)
 	printf_char('\n');
 }
 
-static void print_rotate_ops(t_operations *stats)
+static void	print_rotate_ops(t_operations *stats)
 {
 	printf_str("[bench] ra: ");
 	printf_number(stats->ra);
@@ -60,17 +60,18 @@ static void print_rotate_ops(t_operations *stats)
 	printf_char('\n');
 }
 
-static void print_strategy(const char *strategy)
+static void	print_strategy(const char *strategy)
 {
 	printf_str("[bench] strategy: ");
 	printf_str(strategy);
 	printf_char('\n');
 }
 
-void print_bench(float disorder_value, const char *strategy, t_operations *stats)
+void	print_bench(float disorder_value, const char *strategy,
+		t_operations *stats)
 {
 	if (!stats || !strategy)
-		return;
+		return ;
 	print_disorder(disorder_value);
 	print_strategy(strategy);
 	printf_str("[bench] total_ops: ");

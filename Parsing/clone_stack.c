@@ -12,11 +12,11 @@
 
 #include "../push_swap.h"
 
-t_stack_list clone_stack(t_stack_list *original, int *success)
+t_stack_list	clone_stack(t_stack_list *original, int *success)
 {
-	t_stack_list clone;
-	t_stack *current;
-	t_stack *new;
+	t_stack_list	clone;
+	t_stack			*current;
+	t_stack			*new;
 
 	clone.head = NULL;
 	clone.tail = NULL;

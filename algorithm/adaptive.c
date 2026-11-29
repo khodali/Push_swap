@@ -3,22 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   adaptive.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kalhouda <kalhouda@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: mhatamle <mhatamle@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:26:01 by mhatamle          #+#    #+#             */
-/*   Updated: 2026/11/28 18:35:56 by kalhouda         ###   ########.fr       */
+/*   Updated: 2026/11/29 08:54:17 by mhatamle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void adaptive_sort(t_stack_list *a, t_stack_list *b, t_operations *stats)
+void	adaptive_sort(t_stack_list *a, t_stack_list *b, t_operations *stats)
 {
-	float disorder_value;
+	float	disorder_value;
 
 	disorder_value = disorder(a->head);
 	if (disorder_value < 0.0f)
-		return;
+		return ;
 	if (disorder_value < 0.2f)
 		simple_sort(a, b, stats);
 	else if (disorder_value < 0.5f)

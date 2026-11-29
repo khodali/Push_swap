@@ -12,16 +12,16 @@
 
 #include "../push_swap.h"
 
-int check_overflow(long number, int digit, long limit)
+int	check_overflow(long number, int digit, long limit)
 {
 	if (number > (limit - digit) / 10)
 		return (0);
 	return (1);
 }
 
-int get_sign(const char **str)
+int	get_sign(const char **str)
 {
-	int sign;
+	int	sign;
 
 	sign = 1;
 	if (**str == '-' || **str == '+')
@@ -33,9 +33,9 @@ int get_sign(const char **str)
 	return (sign);
 }
 
-int parse_digits(const char *str, long *number, long limit)
+int	parse_digits(const char *str, long *number, long limit)
 {
-	int digit;
+	int	digit;
 
 	*number = 0;
 	while (*str)
@@ -51,11 +51,11 @@ int parse_digits(const char *str, long *number, long limit)
 	return (1);
 }
 
-int ft_atol(const char *str, long *result)
+int	ft_atol(const char *str, long *result)
 {
-	int sign;
-	long number;
-	long limit;
+	int		sign;
+	long	number;
+	long	limit;
 
 	if (!str || !result)
 		return (0);

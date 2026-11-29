@@ -12,9 +12,9 @@
 
 #include "../push_swap.h"
 
-void free_split(char **numbers)
+void	free_split(char **numbers)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (numbers[i] != NULL)

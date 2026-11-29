@@ -12,12 +12,12 @@
 
 #include "../push_swap.h"
 
-void push(t_stack_list *src, t_stack_list *dst)
+void	push(t_stack_list *src, t_stack_list *dst)
 {
-	t_stack *tmp;
+	t_stack	*tmp;
 
 	if (!src || !src->head || !dst)
-		return;
+		return ;
 	tmp = src->head;
 	src->head = tmp->next;
 	if (src->head)
@@ -33,20 +33,20 @@ void push(t_stack_list *src, t_stack_list *dst)
 	dst->head = tmp;
 }
 
-void pb(t_stack_list *a, t_stack_list *b, t_operations *stats)
+void	pb(t_stack_list *a, t_stack_list *b, t_operations *stats)
 {
 	if (!a || !b || !a->head || !stats)
-		return;
+		return ;
 	push(a, b);
 	stats->pb++;
 	stats->total_op++;
 	write(1, "pb\n", 3);
 }
 
-void pa(t_stack_list *a, t_stack_list *b, t_operations *stats)
+void	pa(t_stack_list *a, t_stack_list *b, t_operations *stats)
 {
 	if (!a || !b || !b->head || !stats)
-		return;
+		return ;
 	push(b, a);
 	stats->pa++;
 	stats->total_op++;

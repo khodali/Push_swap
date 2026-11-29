@@ -12,14 +12,14 @@
 
 #include "../push_swap.h"
 
-void swap(t_stack_list *stack)
+void	swap(t_stack_list *stack)
 {
-	t_stack *next_current;
-	t_stack *head;
-	t_stack *last;
+	t_stack	*next_current;
+	t_stack	*head;
+	t_stack	*last;
 
 	if (!stack || !stack->head || !stack->head->next)
-		return;
+		return ;
 	head = stack->head;
 	next_current = head->next;
 	last = next_current->next;
@@ -34,34 +34,34 @@ void swap(t_stack_list *stack)
 	stack->head = next_current;
 }
 
-void sa(t_stack_list *a, t_operations *stats)
+void	sa(t_stack_list *a, t_operations *stats)
 {
 	if (!a || !(a)->head || !a->head->next || !stats)
-		return;
+		return ;
 	swap(a);
 	stats->sa++;
 	stats->total_op++;
 	write(1, "sa\n", 3);
 }
 
-void sb(t_stack_list *b, t_operations *stats)
+void	sb(t_stack_list *b, t_operations *stats)
 {
 	if (!b || !b->head || !b->head->next || !stats)
-		return;
+		return ;
 	swap(b);
 	stats->sb++;
 	stats->total_op++;
 	write(1, "sb\n", 3);
 }
 
-void ss(t_stack_list *a, t_stack_list *b, t_operations *stats)
+void	ss(t_stack_list *a, t_stack_list *b, t_operations *stats)
 {
 	if (!a || !b || !stats)
-		return;
+		return ;
 	if (!a->head || !a->head->next)
-		return;
+		return ;
 	if (!b->head || !b->head->next)
-		return;
+		return ;
 	swap(a);
 	swap(b);
 	stats->ss++;

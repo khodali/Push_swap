@@ -12,13 +12,13 @@
 
 #include "../push_swap.h"
 
-void free_stack(t_stack_list *stack)
+void	free_stack(t_stack_list *stack)
 {
-	t_stack *current;
-	t_stack *next;
+	t_stack	*current;
+	t_stack	*next;
 
 	if (!stack)
-		return;
+		return ;
 	current = stack->head;
 	while (current)
 	{

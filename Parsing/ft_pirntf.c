@@ -3,45 +3,45 @@
 /*                                                        :::      ::::::::   */
 /*   ft_pirntf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kalhouda <kalhouda@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: mhatamle <mhatamle@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 19:17:19 by kalhouda          #+#    #+#             */
-/*   Updated: 2026/11/28 19:18:35 by kalhouda         ###   ########.fr       */
+/*   Updated: 2026/11/29 08:58:07 by mhatamle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void printf_char(char c)
+void	printf_char(char c)
 {
-    write(2, &c, 1);
+	write(2, &c, 1);
 }
 
-void printf_str(const char *str)
+void	printf_str(const char *str)
 {
-    int len;
+	int	len;
 
-    if (!str)
-        return;
-    len = 0;
-    while (str[len])
-        len++;
-    write(2, str, len);
+	if (!str)
+		return ;
+	len = 0;
+	while (str[len])
+		len++;
+	write(2, str, len);
 }
 
-void printf_number(int number)
+void	printf_number(int number)
 {
-    if (number == -2147483648)
-    {
-        printf_str("-2147483648");
-        return;
-    }
-    if (number < 0)
-    {
-        printf_char('-');
-        number = -number;
-    }
-    if (number > 9)
-        printf_number(number / 10);
-    printf_char((number % 10) + '0');
+	if (number == -2147483648)
+	{
+		printf_str("-2147483648");
+		return ;
+	}
+	if (number < 0)
+	{
+		printf_char('-');
+		number = -number;
+	}
+	if (number > 9)
+		printf_number(number / 10);
+	printf_char((number % 10) + '0');
 }

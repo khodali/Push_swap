@@ -12,14 +12,14 @@
 
 #include "../push_swap.h"
 
-void reverse_rotate(t_stack_list *stack)
+void	reverse_rotate(t_stack_list *stack)
 {
-	t_stack *head;
-	t_stack *last;
-	t_stack *before_last;
+	t_stack	*head;
+	t_stack	*last;
+	t_stack	*before_last;
 
 	if (!stack || !stack->head || !stack->head->next || !stack->tail)
-		return;
+		return ;
 	head = stack->head;
 	last = stack->tail;
 	before_last = last->prev;
@@ -31,34 +31,34 @@ void reverse_rotate(t_stack_list *stack)
 	stack->tail = before_last;
 }
 
-void rra(t_stack_list *a, t_operations *stats)
+void	rra(t_stack_list *a, t_operations *stats)
 {
 	if (!a || !a->head || !a->head->next || !stats)
-		return;
+		return ;
 	reverse_rotate(a);
 	stats->rra++;
 	stats->total_op++;
 	write(1, "rra\n", 4);
 }
 
-void rrb(t_stack_list *b, t_operations *stats)
+void	rrb(t_stack_list *b, t_operations *stats)
 {
 	if (!b || !b->head || !b->head->next || !stats)
-		return;
+		return ;
 	reverse_rotate(b);
 	stats->rrb++;
 	stats->total_op++;
 	write(1, "rrb\n", 4);
 }
 
-void rrr(t_stack_list *a, t_stack_list *b, t_operations *stats)
+void	rrr(t_stack_list *a, t_stack_list *b, t_operations *stats)
 {
 	if (!a || !b || !stats)
-		return;
+		return ;
 	if (!a->head || !a->head->next)
-		return;
+		return ;
 	if (!b->head || !b->head->next)
-		return;
+		return ;
 	reverse_rotate(a);
 	reverse_rotate(b);
 	stats->rrr++;
