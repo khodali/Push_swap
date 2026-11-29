@@ -6,7 +6,7 @@
 /*   By: mhatamle <mhatamle@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 10:40:45 by mhatamle          #+#    #+#             */
-/*   Updated: 2026/11/29 13:36:02 by mhatamle         ###   ########.fr       */
+/*   Updated: 2026/11/29 14:18:47 by mhatamle         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,15 +99,11 @@ void				rrb(t_stack_list *b, t_operations *stats);
 void				rrr(t_stack_list *a, t_stack_list *b, t_operations *stats);
 
 t_algorithm			get_adaptive_strategy(float disorder_value);
-int					*stack_to_array(t_stack *stack, long size);
 float				disorder(t_stack *stack);
-long				count_inversions(int *arr, int *tmp, long left, long right);
 
-void				copy_back(int *arr, int *tmp, t_merge m);
-long				merge_count(int *arr, int *tmp, t_merge m);
 int					size(t_stack *stack);
-
 t_stack				*new_node(int value);
+
 void				add_node_back(t_stack_list *stack, t_stack *node);
 int					check_overflow(long number, int digit, long limit);
 int					get_sign(const char **str);
