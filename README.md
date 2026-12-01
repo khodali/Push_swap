@@ -2,6 +2,9 @@
 
 # Push_swap
 
+# Flowchart
+![Project Screenshot](https://github.com/khodali/Push_swap/blob/e9c675aefe840b4328ba58c08781ab9ac84a0d44/flowchart_drawio_style_swapped.png)
+
 ## Description
 
 **Push_swap** is a 42 School project focused on sorting a stack of integers using a limited set of operations while minimizing the total number of moves.
