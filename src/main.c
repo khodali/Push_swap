@@ -3,19 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhatamle <mhatamle@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: kalhouda <kalhouda@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:16:47 by kalhouda          #+#    #+#             */
-/*   Updated: 2026/11/29 13:56:39 by mhatamle         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:50:52 by kalhouda         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	initialize_ranks(t_stack_list *a)
+int initialize_ranks(t_stack_list *a)
 {
-	int	*rank;
-	int	len;
+	int *rank;
+	int len;
 
 	len = size(a->head);
 	rank = get_rank(a->head);
@@ -30,8 +30,8 @@ int	initialize_ranks(t_stack_list *a)
 	return (1);
 }
 
-void	execute_strategy(t_algorithm strategy, t_stack_list *a, t_stack_list *b,
-		t_operations *stats)
+void execute_strategy(t_algorithm strategy, t_stack_list *a, t_stack_list *b,
+					  t_operations *stats)
 {
 	if (strategy == SIMPLE)
 		simple_sort(a, b, stats);
@@ -41,7 +41,7 @@ void	execute_strategy(t_algorithm strategy, t_stack_list *a, t_stack_list *b,
 		radix_sort(a, b, stats);
 }
 
-int	is_sorted(t_stack *stack)
+int is_sorted(t_stack *stack)
 {
 	while (stack && stack->next)
 	{
@@ -52,8 +52,8 @@ int	is_sorted(t_stack *stack)
 	return (1);
 }
 
-int	prepare_strategy(t_stack_list *a, t_algorithm *strategy,
-			int bench, t_bench *data)
+int prepare_strategy(t_stack_list *a, t_algorithm *strategy,
+					 int bench, t_bench *data)
 {
 	data->disorder_value = 0.0f;
 	data->adaptive = (*strategy == ADAPTIVE);
@@ -68,13 +68,13 @@ int	prepare_strategy(t_stack_list *a, t_algorithm *strategy,
 	return (1);
 }
 
-int	main(int argc, char **argv)
+int main(int argc, char **argv)
 {
-	t_stack_list	a;
-	t_stack_list	b;
-	t_algorithm		strategy;
-	t_operations	stats;
-	t_bench			data;
+	t_stack_list a;
+	t_stack_list b;
+	t_algorithm strategy;
+	t_operations stats;
+	t_bench data;
 
 	initialize_program(&a, &b, &stats);
 	data.enabled = initialize_input_and_return_bench(argc, argv, &a, &strategy);
@@ -86,7 +86,7 @@ int	main(int argc, char **argv)
 		execute_strategy(strategy, &a, &b, &stats);
 	if (data.enabled)
 		print_bench(data.disorder_value,
-			get_strategy_name(strategy, data.adaptive), &stats);
+					get_strategy_name(strategy, data.adaptive), &stats);
 	free_stack(&a);
 	free_stack(&b);
 	return (0);
